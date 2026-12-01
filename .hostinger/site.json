@@ -1,0 +1,12 @@
+{
+  "domain": "natural-lightslategray-jay-72.hostingersite.com",
+  "username": "u377474033",
+  "type": "nodejs",
+  "order_id": 1009721871,
+  "git": {
+    "owner": "eduardocampusti",
+    "repository": "atos-odonto-web",
+    "branch": "main",
+    "installation_uuid": "019cce3f-ba18-719e-a521-b81e84ba3b44"
+  }
+}
