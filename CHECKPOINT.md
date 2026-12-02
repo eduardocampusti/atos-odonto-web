@@ -1,49 +1,51 @@
 # CHECKPOINT — Atos Odonto 2.0 (`DRTHIAGO 2.0`)
 
-**Última atualização:** 01/12/2026  
-**Branch Git:** `main` (local, não publicado em produção)  
+**Última atualização:** 02/12/2026  
+**Repositório GitHub:** `eduardocampusti/atos-odonto-web`  
+**Branch de publicação (Hostinger):** `main`  
+**URL de demonstração:** `https://natural-lightslategray-jay-72.hostingersite.com/`  
 **Missões concluídas:**
 - **DT-01** — Fundação do Projeto e Home Premium (Concluída)
 - **DT-03A** — Equipe Real Atos Odonto 2.0 (Concluída)
 - **DT-04A** — Endereços Oficiais e Integração Google Maps das Unidades (Concluída)
 - **DT-04B** — Liberação das Fotografias das Clínicas para Apresentação Comercial (Concluída — todas as 3 unidades com fotografias ativas na Home e nas páginas individuais)
+- **DT-01B** — Valorização do Dr. Tiago no Hero Principal (Concluída — refinamento exclusivo do Hero da Home, preservando Identity Lock integral)
+- **DT-DEPLOY** — Atualização do GitHub e Deploy Contínuo Hostinger (Em publicação — commit enviado para `origin/main` preservando a configuração de compatibilidade Hostinger `Next.js 15.3.3` + `next.config.mjs` `output: "standalone"` + `.hostinger/site.json`)
 
 ---
 
-## 1. Alterações Entregues na Missão DT-04B
+## 1. Alterações Entregues na Missão DT-01B e Publicadas na DT-DEPLOY
 
-Todas as três clínicas da rede Atos Odonto exibem suas fotografias autorizadas provisoriamente para apresentação comercial (conforme confirmação explícita da **Opção A**), tanto nos cards da seção **Nossas unidades** na Home (`src/components/sections/UnitsSection.tsx`) quanto nas páginas individuais (`src/app/unidades/[slug]/page.tsx`):
+Refinamento exclusivo de `src/components/sections/HeroSection.tsx` (preservando 100% do arquivo original `public/images/dr-tiago-hero-cutout.webp`, sem alterações em outras seções, dados, rotas ou infraestrutura Hostinger):
 
-1. **Ipupiara — BA — Fachada 02 (letreiro metálico)**:
-   - Arquivo em uso: `public/images/unidades/ipupiara-fachada-original.webp` (`739 × 626 px`, `58,7 KB`).
-   - **Conformidade estrita com as Regras 8 e 9**: como `referencias/unidades/web/fachada-02-letreiro-metalico.webp` apresentou defeito material de restauração por IA alterando **`CRO BA 10967`** para **`CRO BA 10067`**, a versão restaurada foi descartada. Foi aplicado um recorte geométrico não destrutivo da captura original (`referencias/unidades/originais/fachada-02-letreiro-metalico.webp`), removendo apenas a interface do aplicativo e preservando integralmente os letreiros originais (`ATOS ODONTO`, `77 991957530`, `Dr. Tiago Sodré`, `CRO BA 10967`), sem gerar novas imagens.
-   - Enquadramento individual ajustado: `objectPosition: "50% 94%"`.
-2. **Brotas de Macaúbas — BA — Fachada 01 (moldura azul iluminada, nº 31)**:
-   - Arquivo em uso: `public/images/unidades/brotas-fachada-01-moldura-azul.webp` (`259,4 KB`), copiado diretamente de `referencias/unidades/web/fachada-01-moldura-azul.webp` após auditoria visual confirmar preservação de `31` e `ATOS ODONTO / Dr. Tiago Sodré`.
-   - Enquadramento individual ajustado: `objectPosition: "50% 24%"`.
-3. **Morpará — BA — Fachada 03 (prédio de dois pavimentos)**:
-   - Arquivo em uso: `public/images/unidades/morpara-fachada-03-dois-pavimentos.webp` (`234,9 KB`), copiado diretamente de `referencias/unidades/web/fachada-03-predio-dois-pavimentos.webp` após auditoria visual confirmar preservação da arquitetura e da placa principal `ATOS ODONTO / Dr. Tiago Sodré`.
-   - Enquadramento individual ajustado: `objectPosition: "50% 42%"`.
-
-### Governança e Proteções Mantidas
-- Todos os avisos visuais de `Fachada em validação` e fotografia pendente foram removidos dos três cards e das três páginas individuais.
-- Os arquivos pesados de `referencias/unidades/upscale-4k/` **não** foram copiados nem carregados na aplicação.
-- Todas as imagens permanecem marcadas internamente como **uso provisório para demonstração comercial** em `src/data/units.ts` (`state: "provisional-commercial"`, `authorizedForDemo: true`, `provisionalCommercialDemo: true`, `confirmedForProduction: false`) e no atributo DOM `data-facade-usage="provisional-commercial-demo"` em `src/components/units/UnitFacadeVisual.tsx`.
-- Nenhuma unidade foi identificada como matriz; o layout aprovado, os endereços clicáveis, os botões independentes (`Como chegar` e `Conhecer clínica`) e demais seções do site foram integralmente preservados.
+- **Ampliação responsiva e proporcional do retrato do Dr. Tiago (`w-auto`, proporção natural `1646:2048`)**:
+  - **Desktop convencional, Full HD e Ultrawide (`1440px`, `1920px`, `2560px`)**: `xl:h-[clamp(642px,49.5vw,678px)]` + `xl:translate-x-[40px]` → **`545 × 678 px`** (`647 px` visíveis, **`+28,9%`** vs. `502 px` anteriores, **`91,0%`** da altura útil do Hero, **`62 px`** abaixo do header, altura total do Hero preservada em `793 px`).
+  - **Notebook (`1280px`)**: **`516 × 642 px`** (`613 px` visíveis, **`+32,7%`**, **`86,2%`** da altura útil, `96 px` abaixo do header).
+  - **Laptop (`1024px`)**: `lg:h-[clamp(584px,57vw,624px)]` + `lg:-translate-x-[10px]` e `lg:max-w-[285px] xl:max-w-none` na linha regional → **`470 × 584 px`** (`557 px` visíveis, **`+54,3%`**, Hero em `750 px` 100% acima da dobra).
+  - **Tablet (`768px`)**: grade `md:col-span-7` (`398 × 495 px` ancorado à base) + `md:col-span-5` exibindo os 3 diferenciais e a identificação `Dr. Tiago Sodré / Implantodontista` à direita, liberando totalmente o bordado do jaleco.
+  - **Smartphones (`360px`, `390px`)**: sem ampliação excessiva (`318 × 395 px`), com faixa discreta `Dr. Tiago Sodré / Implantodontista / Perfil` imediatamente acima do retrato (`-mb-1`), garantindo 100% de visibilidade do rosto e da roupa.
+- **Composição visual**:
+  - Marca d'água `AtosSymbolWatermark` suavizada para `opacity-[0.14]` (`lg:left-[44%]`).
+  - Iluminação radial azul suave exclusivamente via CSS (`radial-gradient`, `blur-2xl`) atrás do retrato.
+  - Animações e suporte a `prefers-reduced-motion` integralmente preservados.
 
 ---
 
-## 2. Validações Executadas (DT-04B — 3 Unidades Ativas)
+## 2. Validações Pré-Publicação (DT-DEPLOY)
 
-- **`tsc --noEmit`**: Aprovado (`0` erros).
-- **`eslint src`**: Aprovado (`0` erros, `0` avisos).
-- **`next build` (Turbopack)**: Aprovado (`15` rotas estáticas/SSG compiladas em `1,65s`).
-- **Auditoria em navegador real (Google Chrome, build de produção em `http://localhost:3000`)**:
-  - **Home `#unidades` em 6 viewports** (`1440×900`, `1920×1080`, `1024×768`, `768×1024`, `390×844`, `360×800`): `overflowX: 0px`, `nestedAnchors: 0`, `0` erros de console, `3/3` fotografias carregadas (`imgLoaded: true`), `0` avisos de pendência visíveis, `data-facade-usage="provisional-commercial-demo"` presente em todos os cards e alturas uniformes por linha (`393px` em `1440/1920px`; `383px` em `1024/768px`).
-  - **Páginas individuais (`/unidades/ipupiara`, `/unidades/brotas-de-macaubas`, `/unidades/morpara` em `1440×900`)**: HTTP `200`, `overflowX: 0px`, `0` erros de console, todas as 3 fotografias visíveis sem cortes nos letreiros ou no registro profissional `CRO BA 10967`.
+- **Auditoria de segurança e ativos**:
+  - Todas as `15` imagens referenciadas em `src/` existem em `public/images/` e estão versionadas no Git.
+  - Zero credenciais, tokens, senhas ou arquivos `.env*` nos arquivos enviados; `referencias/` e `criar-repo-github.bat` mantidos fora do repositório remoto.
+  - Compatibilidade Hostinger (`1aaf16b` — `Next.js 15.3.3` + `next.config.mjs` `output: "standalone"` e `d5a2bd8` — `.hostinger/site.json`) 100% preservada.
+- **Validações de build e código**:
+  - **`npm run typecheck` (`tsc --noEmit`)**: aprovado (`0` erros) tanto no workspace quanto no worktree limpo `Next.js 15.5.29`.
+  - **`eslint`** (`src/` e `HeroSection.tsx`): aprovado (`0` erros, `0` avisos) no ambiente ESLint 9 + `eslint-config-next@16` do workspace (observação: no lockfile `Next.js 15.5.29`, `eslint.config.mjs` tem divergência legada de importação do downgrade `1aaf16b`, sem impedir o `next build`).
+  - **`npm run build` (`Next.js 15.5.29`, `output: "standalone"`)**: aprovado (`16/16` rotas estáticas/SSG compiladas em `19,1s`).
+- **Validação funcional local (`http://localhost:3000`, Google Chrome)**:
+  - Hero ampliado (`545×678 px`), `3/3` fachadas provisórias das unidades (`Ipupiara`, `Brotas de Macaúbas`, `Morpará`), `8/8` retratos da equipe, endereços e links Google Maps (`Ver no mapa` e `Como chegar`), fluxo demonstrativo do modal de agendamento (`Solicitar agendamento`) e `overflowX: 0px` em desktop e mobile.
 
 ---
 
-## 3. Próximos Passos / Pendências antes de Publicação em Produção
+## 3. Pendências Institucionais Antes de Produção Definitiva
 
-- Não publicar em produção antes da homologação final dos itens registrados em [`docs/CONTEUDO-PENDENTE.md`](./docs/CONTEUDO-PENDENTE.md) (fotografias profissionais definitivas das fachadas, confirmação final da associação de Ipupiara, checagem presencial dos pinos no Google Maps, validação de CROs/contatos/LGPD e domínio definitivo).
+- Permanecem registradas em [`docs/CONTEUDO-PENDENTE.md`](./docs/CONTEUDO-PENDENTE.md): substituição futura das fachadas provisórias por fotografias documentais definitivas, confirmação final da fachada de Ipupiara, validação presencial dos pinos no Google Maps, validação final dos registros CRO-BA/contatos/LGPD e domínio oficial definitivo.

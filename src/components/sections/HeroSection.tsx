@@ -94,34 +94,34 @@ export function HeroSection() {
 
         {/* Layer 2: Sculptural Brand Blue Rim Glow Behind Portrait */}
         <div
-          className="absolute -left-24 top-1/4 h-[520px] w-[520px] rounded-full opacity-35 blur-3xl"
+          className="absolute -left-24 top-1/4 h-[520px] w-[520px] rounded-full opacity-30 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(0,127,224,0.36) 0%, rgba(6,26,56,0) 72%)",
+              "radial-gradient(circle, rgba(0,127,224,0.34) 0%, rgba(6,26,56,0) 72%)",
           }}
         />
         <div
-          className="absolute left-[48%] top-[14%] h-[580px] w-[580px] -translate-x-1/2 rounded-full opacity-50 blur-3xl lg:left-[52%]"
+          className="absolute left-[50%] top-[12%] h-[600px] w-[600px] -translate-x-1/2 rounded-full opacity-35 blur-3xl lg:left-[56%]"
           style={{
             background:
-              "radial-gradient(circle, rgba(0,127,224,0.5) 0%, rgba(0,127,224,0.16) 44%, rgba(6,26,56,0) 74%)",
+              "radial-gradient(circle, rgba(0,127,224,0.44) 0%, rgba(0,127,224,0.14) 44%, rgba(6,26,56,0) 74%)",
           }}
         />
 
-        {/* Layer 3: Official Atos Odonto Brand Symbol Watermark */}
+        {/* Layer 3: Official Atos Odonto Brand Symbol Watermark — Discreet Opacity for Portrait Separation */}
         <ParallaxLayer
           offset={16}
-          className="absolute left-[38%] top-[12%] h-[420px] w-[420px] -translate-x-1/2 sm:h-[520px] sm:w-[520px] lg:left-[47%] lg:top-[9%] lg:h-[580px] lg:w-[580px]"
+          className="absolute left-[38%] top-[12%] h-[420px] w-[420px] -translate-x-1/2 sm:h-[520px] sm:w-[520px] lg:left-[44%] lg:top-[8%] lg:h-[580px] lg:w-[580px]"
         >
-          <AtosSymbolWatermark opacityClassName="opacity-[0.22]" />
+          <AtosSymbolWatermark opacityClassName="opacity-[0.14]" />
         </ParallaxLayer>
       </div>
 
       {/* Main Hero Grid Container */}
       <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 items-end gap-5 lg:min-h-[620px] lg:grid-cols-12 lg:gap-4 xl:min-h-[675px]">
+        <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-12 md:gap-4 lg:min-h-[595px] xl:min-h-[675px]">
           {/* Left Editorial Column */}
-          <div className="self-center pb-1 pt-4 sm:pt-6 lg:col-span-5 lg:pb-16 lg:pt-8 xl:pb-20">
+          <div className="relative z-20 self-center pb-1 pt-4 sm:pt-6 md:col-span-12 md:pb-2 lg:col-span-5 lg:pb-12 lg:pt-6 xl:pb-20 xl:pt-8">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -208,7 +208,7 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.36 }}
-              className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-white/62 sm:mt-8"
+              className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-white/62 sm:mt-8 lg:max-w-[285px] xl:max-w-none"
             >
               <span className="font-semibold tracking-wider text-brand-blue-light uppercase">
                 Bahia
@@ -237,28 +237,10 @@ export function HeroSection() {
               delay: 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative mx-auto -mb-5 flex w-full max-w-[350px] items-end justify-center self-end sm:max-w-[430px] lg:col-span-4 lg:-mb-6 lg:max-w-none xl:col-span-4"
+            className="relative z-10 mx-auto -mb-5 flex w-full max-w-[350px] flex-col items-center justify-end self-end sm:max-w-[400px] md:col-span-7 md:mx-0 md:-mb-7 md:max-w-none md:items-start lg:col-span-4 lg:mx-auto lg:-mb-7 lg:flex-row lg:items-end lg:justify-center"
           >
-            {/* Subtle soft ambient glow behind shoulders for sculptural depth */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-4 bottom-8 top-12 rounded-full bg-brand-blue/20 blur-3xl"
-            />
-            <div className="relative w-full lg:-mx-8 xl:-mx-14">
-              <Image
-                src="/images/dr-tiago-hero-cutout.webp"
-                alt="Dr. Tiago Sodré — Implantodontista à frente da rede Atos Odonto"
-                width={1646}
-                height={2048}
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 430px, 580px"
-                className="relative z-10 mx-auto block h-auto max-h-[430px] w-auto object-contain object-bottom drop-shadow-[0_24px_38px_rgba(4,17,38,0.52)] sm:max-h-[520px] lg:max-h-[600px] xl:max-h-[665px]"
-              />
-            </div>
-
-            {/* Mobile/Tablet Discreet Signature Bar Overlayed Cleanly on Portrait Base */}
-            <div className="absolute bottom-9 left-2 right-2 z-20 flex items-center justify-between rounded-xl border border-white/15 bg-navy-deep/85 px-4 py-3 backdrop-blur-md lg:hidden">
+            {/* Mobile Discreet Signature Strip Positioned Above Portrait — Preserves Full View of Face & Embroidered Jacket */}
+            <div className="relative z-20 -mb-1 flex w-full items-center justify-between rounded-xl border border-white/15 bg-navy-deep/75 px-3.5 py-2.5 backdrop-blur-md md:hidden">
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
@@ -278,10 +260,32 @@ export function HeroSection() {
                 Perfil
               </Link>
             </div>
+
+            <div className="relative flex shrink-0 items-end justify-center lg:-translate-x-[10px] xl:translate-x-[40px]">
+              {/* Subtle CSS-only radial blue rim glow directly behind portrait for natural depth & edge separation */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-6 bottom-2 top-6 z-0 rounded-full blur-2xl lg:-inset-x-10 lg:top-8"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 68% 74% at 50% 45%, rgba(0,127,224,0.34) 0%, rgba(0,127,224,0.13) 46%, rgba(6,26,56,0) 76%)",
+                }}
+              />
+              <Image
+                src="/images/dr-tiago-hero-cutout.webp"
+                alt="Dr. Tiago Sodré — Implantodontista à frente da rede Atos Odonto"
+                width={1646}
+                height={2048}
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 440px, 600px"
+                className="pointer-events-none relative z-10 block h-auto max-h-[395px] w-auto max-w-full object-contain object-bottom drop-shadow-[0_24px_38px_rgba(4,17,38,0.52)] sm:max-h-[435px] md:max-h-[495px] lg:h-[clamp(584px,57vw,624px)] lg:max-h-none lg:max-w-none xl:h-[clamp(642px,49.5vw,678px)]"
+              />
+            </div>
           </motion.div>
 
-          {/* Right Column: Subtle Pillars & Discreet Doctor Identification (Desktop) */}
-          <div className="hidden flex-col justify-between self-stretch pb-16 pt-12 lg:col-span-3 lg:flex xl:pb-20 xl:pt-16">
+          {/* Right Column: Subtle Pillars & Discreet Doctor Identification (Tablet & Desktop) */}
+          <div className="relative z-20 hidden flex-col justify-between self-stretch pb-14 pt-6 md:col-span-5 md:flex lg:col-span-3 lg:pb-12 lg:pt-10 xl:pb-20 xl:pt-16">
             <motion.ul
               initial={{ opacity: 0, x: 18 }}
               animate={{ opacity: 1, x: 0 }}
@@ -290,7 +294,7 @@ export function HeroSection() {
                 delay: 0.28,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="ml-auto space-y-5"
+              className="ml-auto space-y-4 lg:space-y-5"
             >
               {HERO_PILLARS.map((pillar) => (
                 <li
@@ -316,17 +320,17 @@ export function HeroSection() {
                 delay: 0.38,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="ml-auto mt-10 flex items-center gap-3.5 rounded-xl bg-navy-deep/35 px-4 py-2.5 backdrop-blur-[3px]"
+              className="ml-auto mt-8 flex items-center gap-3 rounded-xl border border-white/10 bg-navy-deep/45 px-3.5 py-2.5 backdrop-blur-sm lg:mt-10 xl:gap-3.5 xl:px-4"
             >
               <span
                 aria-hidden="true"
-                className="h-11 w-[2px] shrink-0 rounded-full bg-brand-red"
+                className="h-10 w-[2px] shrink-0 rounded-full bg-brand-red xl:h-11"
               />
               <div>
-                <p className="text-[19px] leading-tight font-semibold tracking-[-0.01em] text-white">
+                <p className="whitespace-nowrap text-[17px] leading-tight font-semibold tracking-[-0.01em] text-white xl:text-[19px]">
                   Dr. Tiago Sodré
                 </p>
-                <p className="mt-0.5 text-[14px] text-white/80">
+                <p className="mt-0.5 text-[13px] text-white/80 xl:text-[14px]">
                   Implantodontista
                 </p>
               </div>
